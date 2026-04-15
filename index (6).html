@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Gerges Hosny | Course Organizer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #eef2f5;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    /* main container - single color theme (slate/blue-gray) */
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid #dce5ec;
+    }
+
+    /* header */
+    .hero {
+      background: #2c3e50;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-top: 0.3rem;
+    }
+
+    /* navigation - simple one color style */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0 1rem;
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.9rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #334155;
+      border-radius: 0;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn:hover {
+      background: #e9edf2;
+      color: #1e293b;
+    }
+
+    .tab-btn.active {
+      background: white;
+      color: #2c3e50;
+      border-bottom: 2px solid #2c3e50;
+      font-weight: 600;
+    }
+
+    /* panels */
+    .panel {
+      display: none;
+      padding: 2rem 2rem 2.2rem;
+      background: white;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .panel.active-panel {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* cards & forms - unified simple styling */
+    .form-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      padding: 1.6rem;
+      border: 1px solid #e2e8f0;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+
+    label {
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.45rem;
+      color: #1e293b;
+      font-size: 0.9rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      font-size: 0.95rem;
+      transition: 0.15s;
+      background: white;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2c3e50;
+      box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    button.primary-btn {
+      background: #2c3e50;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-radius: 2rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+
+    button.primary-btn:hover {
+      background: #1e2f3f;
+    }
+
+    /* table styles - clean and simple */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 1rem;
+      border: 1px solid #e2edf2;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #f1f5f9;
+      padding: 0.9rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #1e2a3a;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #f0f2f5;
+      color: #1e2f3e;
+    }
+
+    tr:hover td {
+      background-color: #fafcff;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 2rem;
+      color: #5a6e7c;
+      font-style: normal;
+    }
+
+    .badge-hours {
+      font-weight: 500;
+    }
+
+    .contact-note {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #5a6e7c;
+    }
+
+    footer {
+      background: #f8fafc;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      border-top: 1px solid #e2e8f0;
+      color: #2c3e50;
+    }
+
+    .feedback-text {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .inline-count {
+      background: #eef2f6;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-left: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0.8rem;
+      }
+      .tab-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+      }
+      .panel {
+        padding: 1.2rem;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="hero">
+    <p>Personal Course Organizer — improve your skills</p>
+  </div>
+
+  <!-- simple navigation: Home / My Courses / Add Course / Contact Us -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="home">Home</button>
+    <button class="tab-btn" data-tab="courses">My Courses</button>
+    <button class="tab-btn" data-tab="add">Add Course</button>
+    <button class="tab-btn" data-tab="contact">Contact Us</button>
+  </div>
+
+  <!-- HOME PANEL -->
+  <div id="homePanel" class="panel active-panel">
+    <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+      <div style="background: #f8fafc; border-radius: 1.5rem; padding: 1.8rem; border: 1px solid #e9edf2;">
+        <h2 style="color: #2c3e50; margin-bottom: 0.75rem;">Hello my friend</h2>
+        <p style="margin: 0.5rem 0 1rem; line-height: 1.4;">This site helps you to improve your skills — organize courses, track instructors, and keep notes.</p>
+        <div style="margin: 1rem 0 0.5rem;">
+          <span style="background: #eef2f6; padding: 0.3rem 1rem; border-radius: 2rem; font-size: 0.85rem;">📚 Manage your learning</span>
+        </div>
+      </div>
+      <div style="margin-top: 1.5rem; font-size: 0.85rem; color: #5b6f82;">
+        <p>All rights reserved ©2026 — Personal Course Organizer</p>
+        <p>Created by Gerges Hosny</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY COURSES PANEL (dynamic table) -->
+  <div id="coursesPanel" class="panel">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
+      <h2 style="font-size: 1.4rem; font-weight: 500;">📋 The Courses</h2>
+      <span style="font-size: 0.8rem; background: #eef2f6; padding: 0.2rem 0.7rem; border-radius: 20px;">total: <span id="courseCount">0</span></span>
+    </div>
+    <div class="table-wrapper">
+      <table id="coursesTable">
+        <thead>
+          <tr><th>Course Name</th><th>Hours Number</th><th>Instructor</th><th>Notes</th></tr>
+        </thead>
+        <tbody id="coursesTableBody">
+          <!-- injected via JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ADD COURSE PANEL -->
+  <div id="addPanel" class="panel">
+    <div class="form-card">
+      <h2 style="margin-bottom: 1.2rem; font-weight: 500;">➕ Add a new course</h2>
+      <form id="addCourseForm">
+        <div class="form-group">
+          <label>Course name</label>
+          <input type="text" id="courseName" placeholder="e.g., Web Development" required>
+        </div>
+        <div class="form-group">
+          <label>Instructor name</label>
+          <input type="text" id="instructorName" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label>Course hours</label>
+          <input type="number" id="courseHours" placeholder="e.g., 12" step="0.5" required>
+        </div>
+        <div class="form-group">
+          <label>Enter your notes</label>
+          <textarea id="courseNotes" placeholder="Your personal notes, comments or reminders..."></textarea>
+        </div>
+        <button type="submit" class="primary-btn">Click → Add course</button>
+      </form>
+      <div id="formFeedback" class="feedback-text"></div>
+    </div>
+  </div>
+
+  <!-- CONTACT US PANEL -->
+  <div id="contactPanel" class="panel">
+    <div class="form-card">
+      <h2 style="margin-bottom: 0.3rem;">Contact US</h2>
+      <p style="margin-bottom: 1.2rem; font-size: 0.85rem; color: #546e7a;">We're here to help — send us a message</p>
+      <form id="contactForm">
+        <div class="form-group">
+          <label>Enter your name</label>
+          <input type="text" id="contactName" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Enter your email</label>
+          <input type="email" id="contactEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Enter your complaint / message</label>
+          <textarea id="contactMessage" placeholder="Please describe your feedback or question..." required></textarea>
+        </div>
+        <button type="submit" class="primary-btn">Click → Send</button>
+      </form>
+      <div id="contactFeedback" class="feedback-text"></div>
+    </div>
+    <div class="contact-note">
+      Personal Course Organizer — Gerges Hosny ©2026
+    </div>
+  </div>
+
+  <footer>
+    All rights reserved ©2026 - Personal Course Organizer | Created by Gerges Hosny
+  </footer>
+</div>
+
+<script>
+  // -------------------- SINGLE COLOR SIMPLE LOGIC --------------------
+  // load courses from localStorage or use default demo courses exactly as shown in reference screenshot
+  let courses = [];
+
+  function loadCourses() {
+    const stored = localStorage.getItem("gerges_courses_simple");
+    if (stored) {
+      try {
+        courses = JSON.parse(stored);
+        if (!Array.isArray(courses)) courses = [];
+      } catch(e) { courses = []; }
+    }
+    if (!courses || courses.length === 0) {
+      // default matching the screenshot: course 1..5 with instructors and notes
+      courses = [
+        { id: Date.now() + 101, name: "course 1", hours: 5, instructor: "Instructor 1", notes: "Note 1" },
+        { id: Date.now() + 102, name: "course 2", hours: 8, instructor: "Instructor 2", notes: "Note 2" },
+        { id: Date.now() + 103, name: "course 3", hours: 3, instructor: "Instructor 3", notes: "Note 3" },
+        { id: Date.now() + 104, name: "course 4", hours: 4, instructor: "Instructor 4", notes: "Note 4" },
+        { id: Date.now() + 105, name: "course 5", hours: 2, instructor: "Instructor 5", notes: "Note 5" }
+      ];
+      saveCourses();
+    }
+  }
+
+  function saveCourses() {
+    localStorage.setItem("gerges_courses_simple", JSON.stringify(courses));
+  }
+
+  // helper: escape HTML
+  function escapeSimple(str) {
+    if (!str) return "";
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // render the courses table
+  function renderTable() {
+    const tbody = document.getElementById("coursesTableBody");
+    const countSpan = document.getElementById("courseCount");
+    if (!tbody) return;
+    
+    if (!courses.length) {
+      tbody.innerHTML = `<tr><td colspan="4" class="empty-msg">📭 No courses yet. Use "Add Course" to start.</td></tr>`;
+      if (countSpan) countSpan.innerText = "0";
+      return;
+    }
+    
+    let rows = "";
+    courses.forEach(c => {
+      const courseName = escapeSimple(c.name || "Unnamed");
+      const hoursVal = (c.hours !== undefined && c.hours !== null) ? c.hours : "—";
+      const instructorVal = escapeSimple(c.instructor || "—");
+      const notesVal = escapeSimple(c.notes || "—");
+      rows += `<tr>
+        <td><strong>${courseName}</strong></td>
+        <td>${hoursVal}</td>
+        <td>${instructorVal}</td>
+        <td style="max-width: 220px; word-break: break-word;">${notesVal}</td>
+      </tr>`;
+    });
+    tbody.innerHTML = rows;
+    if (countSpan) countSpan.innerText = courses.length;
+  }
+
+  // add new course
+  function addNewCourse(name, instructor, hours, notes) {
+    if (!name || name.trim() === "") return { ok: false, msg: "Course name is required." };
+    if (!instructor || instructor.trim() === "") return { ok: false, msg: "Instructor name is required." };
+    const hoursNum = parseFloat(hours);
+    if (isNaN(hoursNum) || hoursNum <= 0) return { ok: false, msg: "Hours must be a positive number." };
+    
+    const newCourse = {
+      id: Date.now(),
+      name: name.trim(),
+      instructor: instructor.trim(),
+      hours: hoursNum,
+      notes: notes ? notes.trim() : ""
+    };
+    courses.push(newCourse);
+    saveCourses();
+    renderTable();
+    return { ok: true, msg: `✓ Course "${name.trim()}" added.` };
+  }
+
+  // contact message handler (simple)
+  function submitContact(name, email, message) {
+    if (!name || name.trim() === "") return "Please enter your name.";
+    if (!email || email.trim() === "") return "Email address is required.";
+    const emailRegex = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/;
+    if (!emailRegex.test(email.trim())) return "Enter a valid email address.";
+    if (!message || message.trim() === "") return "Please write your message.";
+    // simulate submission
+    console.log(`Contact from ${name} (${email}): ${message}`);
+    return "✓ Thank you! We'll respond soon.";
+  }
+
+  // ----- TAB SWITCHING (simple) -----
+  const panelsMap = {
+    home: document.getElementById("homePanel"),
+    courses: document.getElementById("coursesPanel"),
+    add: document.getElementById("addPanel"),
+    contact: document.getElementById("contactPanel")
+  };
+  const tabBtns = document.querySelectorAll(".tab-btn");
+
+  function switchToTab(tabId) {
+    Object.values(panelsMap).forEach(panel => {
+      if (panel) panel.classList.remove("active-panel");
+    });
+    tabBtns.forEach(btn => btn.classList.remove("active"));
+    if (panelsMap[tabId]) panelsMap[tabId].classList.add("active-panel");
+    const activeBtn = Array.from(tabBtns).find(btn => btn.dataset.tab === tabId);
+    if (activeBtn) activeBtn.classList.add("active");
+    
+    // refresh courses table if needed
+    if (tabId === "courses") {
+      renderTable();
+    }
+  }
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const tab = btn.dataset.tab;
+      if (tab && panelsMap[tab]) switchToTab(tab);
+    });
+  });
+
+  // ---- ADD COURSE FORM ----
+  const addForm = document.getElementById("addCourseForm");
+  const feedbackDiv = document.getElementById("formFeedback");
+  if (addForm) {
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInp = document.getElementById("courseName");
+      const instrInp = document.getElementById("instructorName");
+      const hoursInp = document.getElementById("courseHours");
+      const notesInp = document.getElementById("courseNotes");
+      
+      const result = addNewCourse(nameInp.value, instrInp.value, hoursInp.value, notesInp.value);
+      if (result.ok) {
+        // reset fields
+        nameInp.value = "";
+        instrInp.value = "";
+        hoursInp.value = "";
+        notesInp.value = "";
+        feedbackDiv.innerHTML = `<span style="color: #2c6e2c;">${result.msg}</span>`;
+        // if courses panel is active update table instantly, else data stored anyway
+        if (panelsMap.courses && panelsMap.courses.classList.contains("active-panel")) {
+          renderTable();
+        }
+        setTimeout(() => { if(feedbackDiv) feedbackDiv.innerHTML = ""; }, 2500);
+      } else {
+        feedbackDiv.innerHTML = `<span style="color: #b91c1c;">⚠️ ${result.msg}</span>`;
+        setTimeout(() => { if(feedbackDiv && feedbackDiv.innerHTML.includes("⚠️")) feedbackDiv.innerHTML = ""; }, 3000);
+      }
+    });
+  }
+
+  // ---- CONTACT FORM ----
+  const contactFormElem = document.getElementById("contactForm");
+  const contactFeedbackSpan = document.getElementById("contactFeedback");
+  if (contactFormElem) {
+    contactFormElem.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("contactName").value;
+      const emailVal = document.getElementById("contactEmail").value;
+      const msgVal = document.getElementById("contactMessage").value;
+      const response = submitContact(nameVal, emailVal, msgVal);
+      if (response.includes("Thank you") || response.includes("✓")) {
+        contactFeedbackSpan.innerHTML = `<span style="color: #2c6e2c;">${response}</span>`;
+        contactFormElem.reset();
+      } else {
+        contactFeedbackSpan.innerHTML = `<span style="color: #b91c1c;">${response}</span>`;
+      }
+      setTimeout(() => { if(contactFeedbackSpan) contactFeedbackSpan.innerHTML = ""; }, 3000);
+    });
+  }
+
+  // ---- initialization ----
+  loadCourses();
+  renderTable();
+  
+  // if URL hash or any default, ensure home is active but anyway default is home
+  // also make sure that after any external action, table is consistent
+  window.addEventListener("load", () => {
+    renderTable();
+    // double-check active panel (home is default)
+    const activeTab = document.querySelector(".tab-btn.active");
+    if (!activeTab || activeTab.dataset.tab !== "home") {
+      // force home if none active but by default home is active already
+    }
+  });
+  
+  // extra: if someone adds a course and later clicks my courses, it's already synced.
+  // all rights reserved and name appears in footer and header
+  console.log("Personal Course Organizer — Gerges Hosny");
+</script>
+</body>
+</html>
